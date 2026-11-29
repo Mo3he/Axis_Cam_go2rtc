@@ -11,6 +11,8 @@ Run the [go2rtc](https://github.com/AlexxIT/go2rtc) streaming server directly on
 an Axis camera as an ACAP application. go2rtc is a single, zero-dependency Go
 binary, so it packages cleanly into a native ACAP.
 
+**[Visit the Homepage](https://mo3he.github.io/Axis_Cam_go2rtc/)**
+
 > **Disclaimer:** Independent, community-developed ACAP package. Not an official
 > Axis product and not affiliated with, endorsed by, or supported by Axis
 > Communications AB or the go2rtc project. Use at your own risk.

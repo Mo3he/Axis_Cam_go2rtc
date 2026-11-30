@@ -104,6 +104,15 @@ streams:
 | RTSP server | `8554` | `rtsp://<camera-ip>:8554/<stream>` |
 | WebRTC | `8555` | TCP/UDP |
 
+> **Running next to MediaMTX:** both apps serve RTSP on `8554` by default, so
+> whichever starts second cannot open it. Move one of them, for example in
+> go2rtc's config editor:
+>
+> ```yaml
+> rtsp:
+>   listen: ":8654"
+> ```
+
 > **Security:** by default the Web UI / API on `1984` has no authentication.
 > go2rtc can run shell commands through its source modules, so an open API is
 > effectively remote access to the device. Before exposing the app beyond a

@@ -5,6 +5,10 @@ links to its full release notes on GitHub.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## 1.10.0 - 2026-11-30
+
+- Update to upstream 1.10.0.
+
 ## 1.9.15 - 2026-10-26
 
 - Update to upstream 1.9.15.

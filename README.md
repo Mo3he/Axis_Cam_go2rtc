@@ -35,8 +35,21 @@ standards-based WebRTC/HTTP endpoint straight from the device.
 ## Compatibility
 
 - **AXIS OS:** 11.x through 13.
-- **Verified on AXIS OS 13** (13.0.0, aarch64).
 - **Architectures:** `aarch64` and `armv7hf`.
+
+### Tested on
+
+Device tests of v1.10.0 (2026-11-30) on real cameras, by the
+[device-test harness](https://github.com/Mo3he/axis-acap-standards/blob/main/STANDARD.md):
+
+| Device | AXIS OS | Architecture | Result |
+|---|---|---|---|
+| AXIS P3288-LV Dome Camera | 12.11.77 | aarch64 | passed |
+| AXIS P7304 Video Encoder | 11.11.238 | armv7hf | passed |
+| AXIS D6310 Air Quality Sensor | 13.0.114 | aarch64 | passed |
+| AXIS M3098-LV Dome Camera | 13.0.114 | aarch64 | passed |
+
+Both packages were tested: go2rtc and go2rtc HKSV.
 
 ## HKSV variant
 

@@ -12,6 +12,15 @@ The go2rtc binary is downloaded at build time and bundled in `app/lib/`. A copy
 of its license is included in the package as `lib/go2rtc.LICENSE`. The full text
 follows.
 
+The [offline dashboard preview](docs/preview/) adapts the `www/` dashboard,
+config editor and YAML schema from go2rtc `v1.10.0`. It carries a copy of the
+[go2rtc MIT license](docs/preview/go2rtc.LICENSE) and serves the editor's
+dependencies locally:
+
+- Monaco Editor `0.55.1`: [MIT license](docs/preview/vendor/monaco/LICENSE)
+  and [third-party notices](docs/preview/vendor/monaco/ThirdPartyNotices.txt).
+- js-yaml `4.1.1`: [MIT license](docs/preview/vendor/js-yaml/LICENSE).
+
 ## go2rtc HKSV variant
 
 The `go2rtc_hksv` package (`app_hksv/`) bundles a binary built from

@@ -100,6 +100,10 @@ the dashboard.
 
 ## Configuration
 
+Open **config** in the [offline dashboard preview](https://axis.mohome.net/Axis_Cam_go2rtc/preview/)
+to try the native YAML editor and suggestions. **Save & Restart** saves the
+sample in your browser tab only; it does not connect to a device.
+
 Add streams from the dashboard's **Config** tab. For the camera's own stream,
 use a local RTSP URL:
 

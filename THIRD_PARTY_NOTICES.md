@@ -12,8 +12,9 @@ The go2rtc binary is downloaded at build time and bundled in `app/lib/`. A copy
 of its license is included in the package as `lib/go2rtc.LICENSE`. The full text
 follows.
 
-The [offline dashboard preview](docs/preview/) adapts the `www/` dashboard,
-config editor and YAML schema from go2rtc `v1.10.0`. It carries a copy of the
+The [offline dashboard preview](docs/preview/) adapts the dashboard, source
+list, config editor, log and network pages, and YAML schema from go2rtc
+`v1.10.0`. It carries a copy of the
 [go2rtc MIT license](docs/preview/go2rtc.LICENSE) and serves the editor's
 dependencies locally:
 

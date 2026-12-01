@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+    <title>net - go2rtc offline preview</title>
+    <style>
+        body { min-height: 100vh; }
+        .notice { margin: 0; padding: 8px 10px; background: #fff6df; color: #442b08; }
+        main { min-height: 80vh; }
+        svg { display: block; width: 100%; height: 70vh; min-height: 340px; }
+        .edge { stroke: #777; stroke-width: 2; }
+        .edge-label { fill: #444; font: 14px Arial, sans-serif; }
+        .node { fill: #f7f7f7; stroke: #555; stroke-width: 2; rx: 5; }
+        .node-core { fill: #dcecff; }
+        .node-label { fill: #222; font: 15px Arial, sans-serif; text-anchor: middle; dominant-baseline: middle; }
+        @media (max-width: 560px) {
+            svg { height: 62vh; min-height: 300px; }
+            .edge-label { font-size: 20px; }
+            .node-label { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+<script src="main.js"></script>
+<p class="notice">Sample network only. No devices are discovered or contacted.</p>
+<main>
+    <svg viewBox="0 0 900 480" role="img" aria-labelledby="graph-title graph-description">
+        <title id="graph-title">Example go2rtc stream network</title>
+        <desc id="graph-description">Two fictional camera streams feed the go2rtc server, which provides sample links to two viewers.</desc>
+        <defs>
+            <marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+                <path d="M0,0 L10,4 L0,8 z" fill="#777"></path>
+            </marker>
+        </defs>
+        <path class="edge" d="M210 130 C300 130 315 200 390 215" marker-end="url(#arrow)"></path>
+        <path class="edge" d="M210 350 C300 350 315 280 390 265" marker-end="url(#arrow)"></path>
+        <path class="edge" d="M510 215 C590 200 615 130 690 130" marker-end="url(#arrow)"></path>
+        <path class="edge" d="M510 265 C590 280 615 350 690 350" marker-end="url(#arrow)"></path>
+        <text class="edge-label" x="285" y="146">sample stream</text>
+        <text class="edge-label" x="285" y="334">sample stream</text>
+        <text class="edge-label" x="575" y="147">sample link</text>
+        <text class="edge-label" x="575" y="333">sample link</text>
+        <rect class="node" x="60" y="95" width="150" height="70"></rect>
+        <text class="node-label" x="135" y="130">sample-entry</text>
+        <rect class="node" x="60" y="315" width="150" height="70"></rect>
+        <text class="node-label" x="135" y="350">sample-overview</text>
+        <rect class="node node-core" x="390" y="180" width="120" height="120"></rect>
+        <text class="node-label" x="450" y="232">go2rtc</text>
+        <text class="node-label" x="450" y="255">sample</text>
+        <rect class="node" x="690" y="95" width="150" height="70"></rect>
+        <text class="node-label" x="765" y="130">browser</text>
+        <rect class="node" x="690" y="315" width="150" height="70"></rect>
+        <text class="node-label" x="765" y="350">RTSP client</text>
+    </svg>
+</main>
+</body>
+</html>

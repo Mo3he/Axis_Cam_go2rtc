@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+    <title>add - go2rtc offline preview</title>
+    <style>
+        main > button {
+            width: 100%;
+            padding: 14px;
+            border: 0;
+            background: #444;
+            color: white;
+            text-align: left;
+            font: bold 16px Arial, sans-serif;
+            cursor: pointer;
+        }
+        main > button:hover { background: #555; }
+        .panel { display: grid; gap: 10px; padding: 12px; }
+        .panel[hidden] { display: none; }
+        .offline { margin: 0; padding: 8px 10px; background: #fff6df; color: #442b08; }
+        form { display: flex; flex-wrap: wrap; gap: 10px; }
+        input { min-width: 180px; padding: 10px; border: 1px solid #ccc; font-size: 16px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 9px 10px; border-bottom: 1px solid #ddd; text-align: left; overflow-wrap: anywhere; }
+        th { background: #444; color: white; }
+        tbody tr:nth-child(even) { background: #fafafa; }
+        @media (max-width: 480px) {
+            table, thead, tbody, th, td, tr { display: block; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+<script src="main.js"></script>
+<main>
+    <p class="offline">Offline preview: these are fictional sources. Live discovery and credential-based services are disabled. Don't enter passwords, tokens, or real stream URLs.</p>
+
+    <button type="button" aria-expanded="false" aria-controls="temporary-panel">Temporary stream</button>
+    <section class="panel" id="temporary-panel" hidden>
+        <p>Temporarily add an example stream to this page. It will not be sent to a device or saved.</p>
+        <form id="temporary-form">
+            <input name="name" aria-label="Sample stream name" value="sample-custom" required>
+            <input name="src" aria-label="Sample stream source" value="rtsp://example.invalid/sample" required>
+            <button type="submit">add sample</button>
+        </form>
+        <table aria-label="Temporary sample streams">
+            <thead><tr><th>id</th><th>name</th><th>url</th><th>status</th></tr></thead>
+            <tbody id="temporary-streams">
+                <tr><td>sample-entry</td><td>sample-entry</td><td>rtsp://entry.example/axis-media/media.amp</td><td>Not connected</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <div id="integrations">
+        <button type="button" aria-expanded="false" aria-controls="alsa-panel">ALSA (Linux audio)</button>
+        <section class="panel" id="alsa-panel" hidden><p>Sample result: no audio devices found. Live device discovery is disabled.</p></section>
+        <button type="button" aria-expanded="false" aria-controls="homekit-panel">Apple HomeKit</button>
+        <section class="panel" id="homekit-panel" hidden><p>Sample result: HomeKit discovery is unavailable offline. Pairing is disabled.</p></section>
+        <button type="button" aria-expanded="false" aria-controls="dvrip-panel">DVRIP</button>
+        <section class="panel" id="dvrip-panel" hidden><p>Sample result: no DVRIP sources found.</p></section>
+        <button type="button" aria-expanded="false" aria-controls="ffmpeg-devices-panel">FFmpeg Devices (USB)</button>
+        <section class="panel" id="ffmpeg-devices-panel" hidden><p>Sample result: no USB devices found.</p></section>
+        <button type="button" aria-expanded="false" aria-controls="ffmpeg-hardware-panel">FFmpeg Hardware</button>
+        <section class="panel" id="ffmpeg-hardware-panel" hidden><p>Sample result: hardware encoders require the device and FFmpeg.</p></section>
+        <button type="button" aria-expanded="false" aria-controls="nest-panel">Google Nest</button>
+        <section class="panel" id="nest-panel" hidden><p>Login and discovery are disabled in this offline preview.</p></section>
+        <button type="button" aria-expanded="false" aria-controls="gopro-panel">GoPro</button>
+        <section class="panel" id="gopro-panel" hidden><p>Sample result: no GoPro sources found.</p></section>
+        <button type="button" aria-expanded="false" aria-controls="hass-panel">Home Assistant</button>
+        <section class="panel" id="hass-panel" hidden><p>Login and discovery are disabled in this offline preview.</p></section>
+        <button type="button" aria-expanded="false" aria-controls="onvif-panel">ONVIF</button>
+        <section class="panel" id="onvif-panel" hidden><p>Sample result: no ONVIF sources found. Network discovery is disabled.</p></section>
+        <button type="button" aria-expanded="false" aria-controls="ring-panel">Ring</button>
+        <section class="panel" id="ring-panel" hidden><p>Login and discovery are disabled in this offline preview.</p></section>
+        <button type="button" aria-expanded="false" aria-controls="tuya-panel">Tuya</button>
+        <section class="panel" id="tuya-panel" hidden><p>Login and discovery are disabled in this offline preview.</p></section>
+        <button type="button" aria-expanded="false" aria-controls="roborock-panel">Roborock</button>
+        <section class="panel" id="roborock-panel" hidden><p>Login and discovery are disabled in this offline preview.</p></section>
+        <button type="button" aria-expanded="false" aria-controls="v4l2-panel">V4L2 (Linux video)</button>
+        <section class="panel" id="v4l2-panel" hidden><p>Sample result: no V4L2 devices found.</p></section>
+        <button type="button" aria-expanded="false" aria-controls="wyze-panel">Wyze</button>
+        <section class="panel" id="wyze-panel" hidden><p>Login and discovery are disabled in this offline preview.</p></section>
+        <button type="button" aria-expanded="false" aria-controls="xiaomi-panel">Xiaomi</button>
+        <section class="panel" id="xiaomi-panel" hidden><p>Login and discovery are disabled in this offline preview.</p></section>
+        <button type="button" aria-expanded="false" aria-controls="webtorrent-panel">WebTorrent Shares</button>
+        <section class="panel" id="webtorrent-panel" hidden><p>Sample result: no WebTorrent shares found.</p></section>
+    </div>
+</main>
+<script>
+    document.querySelectorAll('main > button, #integrations > button').forEach(button => {
+        button.addEventListener('click', () => {
+            const panel = document.getElementById(button.getAttribute('aria-controls'));
+            panel.hidden = !panel.hidden;
+            button.setAttribute('aria-expanded', String(!panel.hidden));
+        });
+    });
+
+    document.getElementById('temporary-form').addEventListener('submit', event => {
+        event.preventDefault();
+        const name = event.target.elements.name.value.trim() || 'sample-custom';
+        const source = event.target.elements.src.value.trim();
+        if (!source) return;
+        const row = document.getElementById('temporary-streams').insertRow();
+        for (const value of [name, name, source, 'Sample only']) {
+            row.insertCell().textContent = value;
+        }
+    });
+</script>
+</body>
+</html>

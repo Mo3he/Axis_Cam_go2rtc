@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+    <title>log - go2rtc offline preview</title>
+    <style>
+        main > div { display: flex; flex-wrap: wrap; gap: 10px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 8px 10px; border-bottom: 1px solid #ddd; text-align: left; }
+        th { background: #444; color: white; }
+        .trace { color: #585858; }
+        .debug { color: #666; }
+        .info { color: #0174df; }
+        .warn { color: #a45b00; }
+        .error { color: #df0101; }
+        .notice { margin: 0; padding: 8px 10px; background: #fff6df; color: #442b08; }
+    </style>
+</head>
+<body>
+<script src="main.js"></script>
+<main>
+    <p class="notice">Sample log entries only. These are not device logs.</p>
+    <div>
+        <button id="clean" type="button">Clean</button>
+        <button id="update" type="button">Auto Update: ON</button>
+        <button id="reverse" type="button">Reverse Log Order: OFF</button>
+        <button id="restore" type="button">Restore sample</button>
+    </div>
+    <table>
+        <thead><tr><th style="width: 100px">Time</th><th style="width: 50px">Level</th><th>Message</th></tr></thead>
+        <tbody id="log"></tbody>
+    </table>
+</main>
+<script>
+    const sampleLogs = [
+        {time: '12:00:00.010', level: 'info', message: 'go2rtc started (sample)'},
+        {time: '12:00:00.025', level: 'info', message: 'config loaded: go2rtc.yaml (sample)'},
+        {time: '12:00:00.100', level: 'debug', message: 'stream sample-entry ready (sample)'},
+    ];
+    let rows = sampleLogs.slice();
+    let reverse = false;
+    let autoUpdate = true;
+
+    function render() {
+        const visible = reverse ? rows.slice().reverse() : rows;
+        document.getElementById('log').replaceChildren(...visible.map(entry => {
+            const row = document.createElement('tr');
+            row.className = entry.level;
+            for (const value of [entry.time, entry.level, entry.message]) {
+                const cell = row.insertCell();
+                cell.textContent = value;
+            }
+            return row;
+        }));
+    }
+
+    document.getElementById('clean').addEventListener('click', () => {
+        rows = [];
+        render();
+    });
+    document.getElementById('restore').addEventListener('click', () => {
+        rows = sampleLogs.slice();
+        render();
+    });
+    document.getElementById('update').addEventListener('click', event => {
+        autoUpdate = !autoUpdate;
+        event.currentTarget.textContent = `Auto Update: ${autoUpdate ? 'ON' : 'OFF'}`;
+    });
+    document.getElementById('reverse').addEventListener('click', event => {
+        reverse = !reverse;
+        event.currentTarget.textContent = `Reverse Log Order: ${reverse ? 'ON' : 'OFF'}`;
+        render();
+    });
+    render();
+</script>
+</body>
+</html>

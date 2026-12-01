@@ -138,11 +138,11 @@ document.body.innerHTML = `
 <header>
     <nav>
         <a href="index.html"><b>go2rtc</b></a>
-        <span aria-disabled="true">add</span>
+        <a href="add.html">add</a>
         <a href="config.html">config</a>
-        <span aria-disabled="true">log</span>
-        <span aria-disabled="true">net</span>
+        <a href="log.html">log</a>
+        <a href="net.html">net</a>
     </nav>
-    <p class="preview-notice">Offline preview with sample data. Only the dashboard and config editor are available. Do not enter real credentials.</p>
+    <p class="preview-notice">Offline preview with sample data. Nothing connects to a device. Do not enter real credentials.</p>
 </header>
 ` + document.body.innerHTML;

@@ -525,7 +525,7 @@
 
       var word = document.getElementById('heroWord');
       if (word && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        var words = ["device", "door station", "intercom", "speaker", "radar", "encoder"], w = 0, h1 = word.closest('h1'), longest = words.reduce(function (a, b) { return b.length > a.length ? b : a; });
+        var words = ["camera", "door station", "intercom", "speaker", "radar", "encoder", "device"], w = 0, h1 = word.closest('h1'), longest = words.reduce(function (a, b) { return b.length > a.length ? b : a; });
         // Fix line breaks for the longest word so shorter words never pull text between lines.
         function lockLines(h, word, longest) {
           var old = h.querySelectorAll('br.lb'), i;

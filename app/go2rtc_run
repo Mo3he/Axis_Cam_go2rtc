@@ -5,7 +5,7 @@
 # execs the go2rtc binary. Using `exec` lets go2rtc receive signals directly so
 # the supervisor can stop it cleanly.
 
-APP_DIR="/usr/local/packages/go2rtc"
+APP_DIR=/usr/local/packages/go2rtc
 DATA_DIR="$APP_DIR/localdata"
 BIN="$APP_DIR/lib/go2rtc"
 CONFIG="$DATA_DIR/go2rtc.yaml"
@@ -19,7 +19,7 @@ if [ ! -f "$CONFIG" ]; then
 	cp "$APP_DIR/go2rtc.yaml" "$CONFIG" 2>/dev/null || : >"$CONFIG"
 fi
 
-logger -t "go2rtc" "Starting go2rtc (config=$CONFIG)"
+logger -t go2rtc "Starting go2rtc (config=$CONFIG)"
 
 # Run from the writable data dir so any runtime files land there.
 cd "$DATA_DIR" || exit 1

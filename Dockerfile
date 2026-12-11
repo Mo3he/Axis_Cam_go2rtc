@@ -10,7 +10,7 @@ ARG UBUNTU_VERSION=24.04
 ARG REPO=axisecp
 ARG SDK=acap-native-sdk
 
-FROM ${REPO}/${SDK}:${VERSION}-${ARCH}-ubuntu${UBUNTU_VERSION}
+FROM $REPO/$SDK:$VERSION-$ARCH-ubuntu$UBUNTU_VERSION
 
 # Re-declare after FROM so the args are available in the build stage.
 ARG ARCH
@@ -19,18 +19,18 @@ ARG GO2RTC_VERSION=v1.10.0
 COPY ./app /opt/app/
 WORKDIR /opt/app
 
-RUN case "${ARCH}" in \
+RUN case "$ARCH" in \
         aarch64) GO2RTC_ARCH=arm64 ;; \
         armv7hf) GO2RTC_ARCH=arm ;; \
-        *) echo "Unsupported ARCH: ${ARCH}" && exit 1 ;; \
+        *) echo "Unsupported ARCH: $ARCH" && exit 1 ;; \
     esac && \
     curl -fsSL -o lib/go2rtc \
-        "https://github.com/AlexxIT/go2rtc/releases/download/${GO2RTC_VERSION}/go2rtc_linux_${GO2RTC_ARCH}" && \
+        "https://github.com/AlexxIT/go2rtc/releases/download/$GO2RTC_VERSION/go2rtc_linux_$GO2RTC_ARCH" && \
     chmod +x lib/go2rtc && \
     curl -fsSL -o lib/go2rtc.LICENSE \
-        "https://raw.githubusercontent.com/AlexxIT/go2rtc/${GO2RTC_VERSION}/LICENSE"
+        "https://raw.githubusercontent.com/AlexxIT/go2rtc/$GO2RTC_VERSION/LICENSE"
 
-RUN sed -i "s/@ARCH@/${ARCH}/" manifest.json
+RUN sed -i "s/@ARCH@/$ARCH/" manifest.json
 
 # Build the supervisor and package the .eap.
 RUN . /opt/axis/acapsdk/environment-setup* && acap-build -a go2rtc_run -a go2rtc.yaml ./

@@ -23,7 +23,7 @@ if [ -z "${RUNTIME:-}" ]; then
 		exit 1
 	fi
 fi
-echo "==> Using container runtime: ${RUNTIME}"
+echo "==> Using container runtime: $RUNTIME"
 
 GO2RTC_VERSION="${GO2RTC_VERSION:-v1.9.14}"
 

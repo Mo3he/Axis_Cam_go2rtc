@@ -155,7 +155,7 @@ binaries are committed here.
 
 ```sh
 ./build.sh                      # builds aarch64 and armv7hf
-ARCHS="aarch64" ./build.sh      # single architecture
+ARCHS=aarch64 ./build.sh        # single architecture
 GO2RTC_VERSION=v1.9.14 ./build.sh
 ```
 

@@ -5,7 +5,7 @@
 # Usage:
 #   ./build.sh                 # builds aarch64 and armv7hf
 #   ./build.sh aarch64         # build a single architecture
-#   GO2RTC_VERSION=v1.9.14 ./build.sh
+#   GO2RTC_VERSION=v1.10.0 ./build.sh   # else the Dockerfile default is used
 #
 # Override the container runtime with RUNTIME=docker|podman.
 set -eu
@@ -25,7 +25,11 @@ if [ -z "${RUNTIME:-}" ]; then
 fi
 echo "==> Using container runtime: $RUNTIME"
 
-GO2RTC_VERSION="${GO2RTC_VERSION:-v1.9.14}"
+# Pass a go2rtc version only when set; else the Dockerfile default applies.
+VERSION_ARG=
+if [ -n "${GO2RTC_VERSION:-}" ]; then
+	VERSION_ARG="--build-arg GO2RTC_VERSION=$GO2RTC_VERSION"
+fi
 
 # Architectures: positional args win, else ARCHS env, else both.
 if [ "$#" -gt 0 ]; then
@@ -35,10 +39,11 @@ else
 fi
 
 for arch in $ARCHS; do
-	echo "==> Building go2rtc ACAP for $arch (go2rtc $GO2RTC_VERSION)"
+	echo "==> Building go2rtc ACAP for $arch (go2rtc ${GO2RTC_VERSION:-from Dockerfile})"
+	# shellcheck disable=SC2086
 	"$RUNTIME" build \
 		--build-arg ARCH="$arch" \
-		--build-arg GO2RTC_VERSION="$GO2RTC_VERSION" \
+		$VERSION_ARG \
 		-t "go2rtc-acap:$arch" .
 
 	cid="$("$RUNTIME" create "go2rtc-acap:$arch")"

@@ -34,7 +34,7 @@ standards-based WebRTC/HTTP endpoint straight from the device.
 
 ## Compatibility
 
-- **AXIS OS:** 11.x through 13.
+- **AXIS OS:** 11.11 through 13. The HKSV package needs 12.10.68 or later.
 - **Architectures:** `aarch64` and `armv7hf`.
 
 Tested on AXIS OS 11.11, 12.11 and 13.
@@ -122,9 +122,11 @@ streams:
 > **Security:** by default the Web UI / API on `1984` has no authentication.
 > go2rtc can run shell commands through its source modules, so an open API is
 > effectively remote access to the device. Before exposing the app beyond a
-> trusted network, set `username` / `password` under `api:` in
-> `app/go2rtc.yaml` (and `rtsp:` if you serve RTSP), and prefer a dedicated
-> limited-privilege device account in your stream URLs.
+> trusted network, set `username` / `password` under `api:` (and `rtsp:` if you
+> serve RTSP) in the config the app runs from, `localdata/go2rtc.yaml`. Edit it
+> in the Web UI (Config tab). `app/go2rtc.yaml` is only the default copied there
+> on first run. Prefer a dedicated limited-privilege device account in your
+> stream URLs.
 
 ## How it works
 
@@ -145,7 +147,7 @@ binaries are committed here.
 ```sh
 ./build.sh                      # builds aarch64 and armv7hf
 ARCHS=aarch64 ./build.sh        # single architecture
-GO2RTC_VERSION=v1.9.14 ./build.sh
+GO2RTC_VERSION=v1.10.0 ./build.sh   # override the Dockerfile default
 ```
 
 The resulting `go2rtc_*_<arch>.eap` files are copied into the project root.
@@ -155,7 +157,9 @@ The resulting `go2rtc_*_<arch>.eap` files are copied into the project root.
 - **ffmpeg is optional and modular.** No ffmpeg binary ships in this package.
   ffmpeg-dependent features (JPEG snapshots, transcoding, any `ffmpeg:` source)
   are disabled until you install the companion ffmpeg ACAP
-  ([Mo3he/Axis_Cam_ffmpeg](https://github.com/Mo3he/Axis_Cam_ffmpeg)). Streaming
+  ([Mo3he/Axis_Cam_ffmpeg](https://github.com/Mo3he/Axis_Cam_ffmpeg)) and set
+  `ffmpeg: bin:` in the config to its binary (the commented example in
+  `go2rtc.yaml` uses `/usr/local/packages/ffmpeg/lib/ffmpeg`). Streaming
   that needs no transcoding works without it: WebRTC, MSE, RTSP, and MP4 pass the
   camera's H.264 through untouched.
 - WebRTC works best on the local network. For external access, port `8555`

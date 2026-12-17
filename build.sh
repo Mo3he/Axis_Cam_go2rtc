@@ -7,6 +7,9 @@
 #   ./build.sh aarch64         # build a single architecture
 #   GO2RTC_VERSION=v1.10.0 ./build.sh   # else the Dockerfile default is used
 #
+# The HKSV variant must report the same go2rtc version: Dockerfile.hksv stops
+# the build if the Mo3he/go2rtc fork has not caught up with it yet.
+#
 # Override the container runtime with RUNTIME=docker|podman.
 set -eu
 
@@ -25,10 +28,10 @@ if [ -z "${RUNTIME:-}" ]; then
 fi
 echo "==> Using container runtime: $RUNTIME"
 
-# Pass a go2rtc version only when set; else the Dockerfile default applies.
-VERSION_ARG=
-if [ -n "${GO2RTC_VERSION:-}" ]; then
-	VERSION_ARG="--build-arg GO2RTC_VERSION=$GO2RTC_VERSION"
+# Without GO2RTC_VERSION, use the Dockerfile default, so both variants are
+# built against the same version.
+if [ -z "${GO2RTC_VERSION:-}" ]; then
+	GO2RTC_VERSION=$(sed -n 's/^ARG GO2RTC_VERSION=//p' Dockerfile)
 fi
 
 # Architectures: positional args win, else ARCHS env, else both.
@@ -39,11 +42,10 @@ else
 fi
 
 for arch in $ARCHS; do
-	echo "==> Building go2rtc ACAP for $arch (go2rtc ${GO2RTC_VERSION:-from Dockerfile})"
-	# shellcheck disable=SC2086
+	echo "==> Building go2rtc ACAP for $arch (go2rtc $GO2RTC_VERSION)"
 	"$RUNTIME" build \
 		--build-arg ARCH="$arch" \
-		$VERSION_ARG \
+		--build-arg GO2RTC_VERSION="$GO2RTC_VERSION" \
 		-t "go2rtc-acap:$arch" .
 
 	cid="$("$RUNTIME" create "go2rtc-acap:$arch")"
@@ -56,6 +58,7 @@ for arch in $ARCHS; do
 	echo "==> Building go2rtc HKSV ACAP for $arch"
 	"$RUNTIME" build \
 		--build-arg ARCH="$arch" \
+		--build-arg GO2RTC_VERSION="$GO2RTC_VERSION" \
 		-f Dockerfile.hksv \
 		-t "go2rtc-hksv-acap:$arch" .
 

@@ -1,8 +1,10 @@
 # go2rtc HKSV variant. The go2rtc_hksv appName installs side by side with the
 # normal app (same default ports; never meant to run at once). Binaries come
 # from Mo3he/go2rtc's rolling "hksv-latest" release, not a versioned tag.
+# The build stops unless that release reports GO2RTC_VERSION (the version the
+# normal app ships), so a fork that lags upstream never gets a newer label.
 #
-#   docker build --build-arg ARCH=aarch64 -f Dockerfile.hksv -t go2rtc-hksv-acap:aarch64 .
+#   docker build --build-arg ARCH=aarch64 --build-arg GO2RTC_VERSION=v1.11.0 -f Dockerfile.hksv -t go2rtc-hksv-acap:aarch64 .
 
 ARG ARCH=aarch64
 ARG VERSION=12.10.0
@@ -16,6 +18,7 @@ FROM $REPO/$SDK:$VERSION-$ARCH-ubuntu$UBUNTU_VERSION
 ARG ARCH
 ARG GO2RTC_HKSV_REPO=Mo3he/go2rtc
 ARG GO2RTC_HKSV_TAG=hksv-latest
+ARG GO2RTC_VERSION
 
 COPY ./app_hksv /opt/app/
 WORKDIR /opt/app
@@ -25,6 +28,14 @@ RUN case "$ARCH" in \
         armv7hf) GO2RTC_ARCH=arm ;; \
         *) echo "Unsupported ARCH: $ARCH" && exit 1 ;; \
     esac && \
+    if [ -z "$GO2RTC_VERSION" ]; then echo 'GO2RTC_VERSION is not set; build with ./build.sh' && exit 1; fi && \
+    want=${GO2RTC_VERSION#v} && \
+    curl -fsSL -o /tmp/hksv-main.go \
+        "https://raw.githubusercontent.com/$GO2RTC_HKSV_REPO/$GO2RTC_HKSV_TAG/main.go" && \
+    have=$(sed -n 's/^[[:space:]]*app\.Version = "\(.*\)"$/\1/p' /tmp/hksv-main.go) && \
+    if [ "$have" != "$want" ]; then \
+        echo "$GO2RTC_HKSV_REPO $GO2RTC_HKSV_TAG is go2rtc ${have:-unknown}, expected $want: sync the fork first" && exit 1; \
+    fi && \
     curl -fsSL -o lib/go2rtc \
         "https://github.com/$GO2RTC_HKSV_REPO/releases/download/$GO2RTC_HKSV_TAG/go2rtc_linux_$GO2RTC_ARCH" && \
     chmod +x lib/go2rtc && \

@@ -87,6 +87,10 @@ and install it via the camera's web interface under **Apps -> Add app**, then
 start the app. Click **Open** (or browse to `http://<camera-ip>:1984/`) to reach
 the dashboard.
 
+The settings page tells when there is a newer version. For that, the browser that
+shows the page (not the camera) asks GitHub for the newest release, at most once a day
+and when you press *Check for updates*.
+
 ## Configuration
 
 Explore the native Streams, Add, Config, Log, and Net views in the

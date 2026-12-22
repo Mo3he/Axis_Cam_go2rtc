@@ -5,6 +5,11 @@ links to its full release notes on GitHub.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Unreleased
+
+- New look for the app's page, like Event Engine and the camera's own pages: light
+  and dark, and a layout for phones. It is the same page in both variants of the app.
+
 ## 1.11.0 - 2026-12-17
 
 - Update to upstream 1.11.0.

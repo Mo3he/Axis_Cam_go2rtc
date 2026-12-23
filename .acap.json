@@ -11,9 +11,7 @@
   },
   "build": {
     "command": "./build.sh",
-    "env": {
-      "GO2RTC_VERSION": "v${VERSION}"
-    }
+    "env": {}
   },
   "pins": [
     {

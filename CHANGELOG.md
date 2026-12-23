@@ -12,6 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
   and dark, and a layout for phones. It is the same page in both variants of the app.
 - The page tells when there is a newer version, with a link to it, and has a
   *Check for updates* button. The browser asks GitHub at most once a day.
+- After an update, the browser fetches the page's new style and script files by itself.
+  Before, it could go on using the old ones, and the page looked wrong until a forced refresh.
 
 ## 1.11.0 - 2026-12-17
 

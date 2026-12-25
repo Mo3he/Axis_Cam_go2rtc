@@ -5,8 +5,9 @@ links to its full release notes on GitHub.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
-## Unreleased
+## 1.11.0-2 - 2026-12-25
 
+- Changes to the app; still upstream 1.11.0.
 - HKSV variant: when a camera or ffmpeg source reconnects, picture and sound stay in step
   for programs that are still connected. Before, a recorder such as MediaMTX could lose the
   picture or the sound of every recording from then on, until it was restarted. The fix is

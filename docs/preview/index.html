@@ -24,7 +24,7 @@
 
 <main>
     <div class="controls">
-        <button type="button" disabled title="Live playback is unavailable in the preview">stream</button>
+        <button type="button" id="stream">stream</button>
         modes
         <label><input type="checkbox" name="webrtc" checked>webrtc</label>
         <label><input type="checkbox" name="mse" checked>mse</label>
@@ -52,8 +52,14 @@
         row.innerHTML =
             `<td><label><input type="checkbox" name="${name}">${name}</label></td>` +
             `<td>${online} / <span class="offline-control">info / probe / net</span></td>` +
-            '<td class="offline-control">stream links delete</td>';
+            `<td><a href="stream.html?src=${name}">stream</a> <span class="offline-control">links delete</span></td>`;
     }
+
+    document.getElementById('stream').addEventListener('click', () => {
+        const url = new URL('stream.html', location.href);
+        document.querySelectorAll('#streams input:checked').forEach(el => url.searchParams.append('src', el.name));
+        if (url.search) location.href = url.href;
+    });
 
     document.getElementById('selectall').addEventListener('change', ev => {
         document.querySelectorAll('#streams input').forEach(el => {
@@ -61,7 +67,7 @@
         });
     });
 
-    document.querySelector('.info').textContent = 'version: 1.10.0 / config: go2rtc.yaml (sample)';
+    document.querySelector('.info').textContent = 'version: 1.11.0 / config: go2rtc.yaml (sample)';
 </script>
 
 </body>

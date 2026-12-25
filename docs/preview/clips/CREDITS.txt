@@ -1,0 +1,28 @@
+# Sample video in the demo
+
+The clips are real security camera footage recorded with hired actors, from the
+[MEVA dataset](https://mevadata.org/) (Multiview Extended Video with
+Activities) by Kitware Inc. and IARPA, licensed
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (the dataset's
+[license file](https://mevadata.org/resources/MEVA-data-license.txt)).
+Kitware and IARPA do not endorse this project.
+
+> "Multiview Extended Video with Activities" (MEVA) dataset by Kitware Inc. and
+> the Intelligence Advanced Research Projects Activity (IARPA) is licensed under
+> a Creative Commons Attribution 4.0 International License.
+
+The material is provided as is, without warranties of any kind; see section 5
+of the license. These files are under CC BY 4.0, not under this repository's
+own license.
+
+Changes made: cut to a 12 second loop with a crossfade, scaled to 960x540,
+15 frames per second, re-encoded to H.264, sound removed. The `.webp` file is
+the first frame of the clip.
+
+The source files are in the public bucket `mevadata-public-01`, folder
+`drops-123-r13/`:
+
+| Clip | Source file | From second |
+|---|---|---|
+| `parking.mp4` | `2018-03-07/11/2018-03-07.11-00-05.11-05-05.school.G424.r13.avi` | 102 |
+| `entrance.mp4` | `2018-03-11/14/2018-03-11.14-10-00.14-15-00.school.G638.r13.avi` | 45 |

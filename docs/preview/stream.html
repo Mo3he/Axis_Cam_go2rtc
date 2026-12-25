@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self'; img-src 'self'; form-action 'none'; base-uri 'none'">
+    <title>stream - go2rtc - Offline preview</title>
+    <!-- The preview's stand-in for go2rtc's stream.html. It plays sample video
+         (clips/, see clips/CREDITS.txt); a real device shows its own streams. -->
+    <style>
+        html, body { height: 100%; width: 100%; }
+        body { background: black; margin: 0; display: flex; flex-wrap: wrap; align-content: flex-start;
+               align-items: flex-start; font-family: Arial, Helvetica, sans-serif; color: white; }
+        .cell { position: relative; flex: 1 0 320px; max-height: 100%; }
+        video { display: block; width: 100%; max-height: 90vh; }
+        .label { position: absolute; top: 6px; left: 6px; padding: 1px 6px; border-radius: 3px;
+                 background: rgba(0, 0, 0, .55); font-size: 11px; color: white; text-decoration: none; }
+    </style>
+</head>
+<body>
+<script>
+    const clips = {'sample-entry': 'entrance', 'sample-overview': 'parking'};
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const streams = new URLSearchParams(location.search).getAll('src').filter(name => Object.hasOwn(clips, name));
+    for (const name of streams) {
+        const cell = document.createElement('div');
+        cell.className = 'cell';
+        const video = Object.assign(document.createElement('video'), {
+            controls: true, muted: true, loop: true, playsInline: true, autoplay: !still,
+            poster: `clips/${clips[name]}.webp`, src: `clips/${clips[name]}.mp4`,
+        });
+        video.setAttribute('aria-label', `Sample video for ${name}`);
+        const label = Object.assign(document.createElement('a'), {
+            className: 'label', href: 'clips/CREDITS.txt', textContent: 'Demo: sample video \u00b7 MEVA, CC BY 4.0',
+        });
+        cell.append(video, label);
+        document.body.append(cell);
+    }
+    if (streams.length) document.title = `${streams.join('/')} - go2rtc - Offline preview`;
+</script>
+</body>
+</html>

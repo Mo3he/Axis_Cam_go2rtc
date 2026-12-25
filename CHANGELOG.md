@@ -5,6 +5,16 @@ links to its full release notes on GitHub.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## Unreleased
+
+- HKSV variant: when a camera or ffmpeg source reconnects, picture and sound stay in step
+  for programs that are still connected. Before, a recorder such as MediaMTX could lose the
+  picture or the sound of every recording from then on, until it was restarted. The fix is
+  also proposed to go2rtc ([#2932](https://github.com/AlexxIT/go2rtc/pull/2932)); the
+  standard variant gets it when go2rtc releases it.
+- HKSV variant: ONVIF event messages in the log follow `log.level`. Before, every poll was
+  written to the log.
+
 ## 1.11.0-1 - 2026-12-23
 
 - Changes to the app; still upstream 1.11.0.
